@@ -7,6 +7,27 @@ e2e/blob-report/
 # Lokale Konfiguration / Secrets
 .env
 application-local.yml
+# Java / Maven
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+.mvn/wrapper/maven-wrapper.jar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+# Node
+npm-debug.log*
+.npm/
 # IDE
 .idea/
 *.iml
+*.ipr
+*.iws
+out/
+.vscode/
+# Betriebssystem
+.DS_Store
+Thumbs.db
