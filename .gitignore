@@ -1,0 +1,12 @@
+# Build
+target/
+node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+# Lokale Konfiguration / Secrets
+.env
+application-local.yml
+# IDE
+.idea/
+*.iml
