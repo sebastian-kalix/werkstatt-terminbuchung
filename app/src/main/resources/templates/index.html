@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Werkstatt-Terminbuchung</title>
-</head>
+<head th:replace="~{fragments/layout :: head('Start')}"></head>
 <body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
     <h1 data-testid="page-title">Werkstatt-Terminbuchung</h1>
+    <ul class="kacheln">
+        <li><a th:href="@{/leistungen}" data-testid="home-services">Leistungskatalog</a></li>
+    </ul>
 </main>
 </body>
 </html>
