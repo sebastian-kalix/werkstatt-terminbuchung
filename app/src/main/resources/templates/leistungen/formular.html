@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${leistungId} == null ? 'Neue Leistung' : 'Leistung bearbeiten')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main>
+    <h1 data-testid="page-title" th:text="${leistungId} == null ? 'Neue Leistung' : 'Leistung bearbeiten'">Neue Leistung</h1>
+
+    <form th:object="${leistung}" method="post" novalidate data-testid="service-form"
+          th:action="${leistungId} == null ? @{/leistungen} : @{/leistungen/{id}(id=${leistungId})}">
+
+        <div class="feld">
+            <label for="name">Name</label>
+            <input type="text" th:field="*{name}" maxlength="100" data-testid="input-name"
+                   th:classappend="${#fields.hasErrors('name')} ? 'ungueltig'">
+            <p class="fehler" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"
+               data-testid="error-name">Fehler</p>
+        </div>
+
+        <div class="feld">
+            <label for="dauerMinuten">Dauer in Minuten</label>
+            <input type="number" th:field="*{dauerMinuten}" min="15" max="480" step="15"
+                   data-testid="input-dauerMinuten"
+                   th:classappend="${#fields.hasErrors('dauerMinuten')} ? 'ungueltig'">
+            <p class="fehler" th:if="${#fields.hasErrors('dauerMinuten')}" th:errors="*{dauerMinuten}"
+               data-testid="error-dauerMinuten">Fehler</p>
+        </div>
+
+        <div class="feld">
+            <label for="preis">Preis in €</label>
+            <input type="number" th:field="*{preis}" min="0" step="0.01" data-testid="input-preis"
+                   th:classappend="${#fields.hasErrors('preis')} ? 'ungueltig'">
+            <p class="fehler" th:if="${#fields.hasErrors('preis')}" th:errors="*{preis}"
+               data-testid="error-preis">Fehler</p>
+        </div>
+
+        <div class="feld" th:if="${leistungId} != null">
+            <label><input type="checkbox" th:field="*{aktiv}" data-testid="input-aktiv"> aktiv</label>
+        </div>
+
+        <div class="knoepfe">
+            <button type="submit" data-testid="service-save">Speichern</button>
+            <a th:href="@{/leistungen}" data-testid="service-cancel">Abbrechen</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

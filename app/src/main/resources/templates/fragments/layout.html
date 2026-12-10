@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titel)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titel} + ' – Werkstatt-Terminbuchung'">Werkstatt-Terminbuchung</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="navigation" class="kopf">
+    <nav data-testid="nav">
+        <a th:href="@{/}" data-testid="nav-home">Start</a>
+        <a th:href="@{/leistungen}" data-testid="nav-services">Leistungen</a>
+    </nav>
+</header>
+
+<div th:fragment="meldungen">
+    <p th:if="${erfolg}" class="meldung erfolg" role="status"
+       data-testid="message-success" th:text="${erfolg}">Gespeichert.</p>
+</div>
+</body>
+</html>

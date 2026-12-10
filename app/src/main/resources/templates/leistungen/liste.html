@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Leistungen')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main>
+    <h1 data-testid="page-title">Leistungskatalog</h1>
+    <div th:replace="~{fragments/layout :: meldungen}"></div>
+
+    <p><a th:href="@{/leistungen/neu}" class="knopf" data-testid="service-new">Neue Leistung</a></p>
+
+    <p th:if="${#lists.isEmpty(leistungen)}" data-testid="services-empty">Noch keine Leistungen vorhanden.</p>
+
+    <table th:unless="${#lists.isEmpty(leistungen)}" data-testid="services-table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th class="zahl">Dauer (min)</th>
+            <th class="zahl">Preis</th>
+            <th>Status</th>
+            <th>Aktionen</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${leistungen}" th:attr="data-testid='service-row-' + ${l.id}"
+            th:classappend="${l.aktiv} ? '' : 'inaktiv'">
+            <td th:attr="data-testid='service-name-' + ${l.id}" th:text="${l.name}">Ölwechsel</td>
+            <td class="zahl" th:attr="data-testid='service-duration-' + ${l.id}" th:text="${l.dauerMinuten}">30</td>
+            <td class="zahl" th:attr="data-testid='service-price-' + ${l.id}"
+                th:text="${#numbers.formatDecimal(l.preis, 1, 'POINT', 2, 'COMMA')} + ' €'">89,00 €</td>
+            <td th:attr="data-testid='service-status-' + ${l.id}" th:text="${l.aktiv} ? 'aktiv' : 'inaktiv'">aktiv</td>
+            <td class="aktionen">
+                <a th:href="@{/leistungen/{id}/bearbeiten(id=${l.id})}"
+                   th:attr="data-testid='service-edit-' + ${l.id}">Bearbeiten</a>
+                <form th:if="${l.aktiv}" th:action="@{/leistungen/{id}/deaktivieren(id=${l.id})}" method="post">
+                    <button type="submit" th:attr="data-testid='service-deactivate-' + ${l.id}">Deaktivieren</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
