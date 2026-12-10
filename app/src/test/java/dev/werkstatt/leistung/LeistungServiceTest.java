@@ -34,6 +34,12 @@ class LeistungServiceTest {
     }
 
     @Test
+    void alleSindNachDeutscherSortierungGeordnet() {
+        assertThat(service.alle()).extracting(Leistung::getName)
+                .containsExactly("Inspektion", "Ölwechsel", "Reifenwechsel");
+    }
+
+    @Test
     void anlegenSpeichertLeistungMitGetrimmtemNamen() {
         Leistung leistung = service.anlegen(
                 new LeistungDaten("  Bremsenservice  ", 90, new BigDecimal("159.90"), null));

@@ -21,10 +21,10 @@ class LeistungRepositoryTest {
     private LeistungRepository repository;
 
     @Test
-    void sortiertNachName() {
-        assertThat(repository.findAllByOrderByNameAsc())
-                .extracting(Leistung::getName)
-                .isSortedAccordingTo(String.CASE_INSENSITIVE_ORDER);
+    void findByAktivFiltertNachStatus() {
+        assertThat(repository.findByAktiv(true)).extracting(Leistung::getName)
+                .contains("Ölwechsel", "Inspektion", "Reifenwechsel");
+        assertThat(repository.findByAktiv(false)).isEmpty();
     }
 
     @Test

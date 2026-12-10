@@ -1,7 +1,10 @@
 package dev.werkstatt.leistung;
 
 import jakarta.validation.Valid;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
@@ -11,6 +14,10 @@ import org.springframework.validation.annotation.Validated;
 @Transactional(readOnly = true)
 public class LeistungService {
 
+    /** Deutsche Sortierung (Ö wie O), unabhängig von der Kollation der Datenbank. */
+    private static final Comparator<Leistung> NACH_NAME =
+            Comparator.comparing(Leistung::getName, Collator.getInstance(Locale.GERMAN));
+
     private final LeistungRepository repository;
 
     public LeistungService(LeistungRepository repository) {
@@ -18,11 +25,11 @@ public class LeistungService {
     }
 
     public List<Leistung> alle() {
-        return repository.findAllByOrderByNameAsc();
+        return repository.findAll().stream().sorted(NACH_NAME).toList();
     }
 
     public List<Leistung> nachStatus(boolean aktiv) {
-        return repository.findByAktivOrderByNameAsc(aktiv);
+        return repository.findByAktiv(aktiv).stream().sorted(NACH_NAME).toList();
     }
 
     public Leistung finde(Long id) {

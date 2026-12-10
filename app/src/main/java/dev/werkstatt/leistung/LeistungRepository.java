@@ -5,9 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface LeistungRepository extends JpaRepository<Leistung, Long> {
 
-    List<Leistung> findAllByOrderByNameAsc();
-
-    List<Leistung> findByAktivOrderByNameAsc(boolean aktiv);
+    List<Leistung> findByAktiv(boolean aktiv);
 
     boolean existsByNameIgnoreCase(String name);
 
